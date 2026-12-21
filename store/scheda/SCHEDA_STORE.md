@@ -1,5 +1,7 @@
 # Testi per Partner Center
 
+Indirizzo della scheda: https://apps.microsoft.com/detail/9N9KHG8LVNVH (Store ID 9N9KHG8LVNVH).
+
 Testi pronti da copiare nei campi della sottomissione di StepTrace. Le lunghezze rispettano i limiti di Partner Center indicati accanto a ogni campo.
 
 ## Elenchi dello Store (lingua: italiano)
