@@ -1,0 +1,14 @@
+html, body, #map { margin: 0; height: 100%; width: 100%; font-family: "Segoe UI", system-ui, sans-serif; }
+#map { background: #E8EBE4; }
+#map.picking { cursor: crosshair; }
+#hint { position: absolute; z-index: 1000; left: 50%; top: 10px; transform: translateX(-50%);
+  background: #16191D; color: #FFFFFF; font-size: 13px; padding: 6px 12px; border-radius: 6px; pointer-events: none; }
+.st-step { display: flex; align-items: center; justify-content: center; border-radius: 12px; color: #FFFFFF;
+  font-size: 11px; font-weight: 600; border: 2px solid #FFFFFF; box-shadow: 0 1px 4px rgba(0,0,0,.35); box-sizing: border-box; }
+.st-step.selected { outline: 3px solid #F59E0B; }
+.st-marker { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px;
+  background: #FFFFFF; border: 2px solid; box-sizing: border-box; }
+.st-marker svg { width: 16px; height: 16px; }
+.st-pick { width: 16px; height: 16px; border-radius: 50%; background: #F59E0B; border: 3px solid #FFFFFF; box-shadow: 0 1px 4px rgba(0,0,0,.4); box-sizing: border-box; }
+#map.drawing { cursor: crosshair; }
+.st-handle { width: 12px; height: 12px; background: #FFFFFF; border: 2px solid #16191D; border-radius: 2px; box-sizing: border-box; cursor: move; }

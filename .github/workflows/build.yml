@@ -1,0 +1,84 @@
+name: Build Windows
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dipendenze
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Test
+        env:
+          QT_QPA_PLATFORM: offscreen
+          STEPTRACE_NO_TILES: "1"
+        run: python -m pytest -q
+
+      - name: Compilazione
+        shell: pwsh
+        run: |
+          python -m PyInstaller StepTrace.spec --noconfirm --clean
+          New-Item -ItemType Directory -Force dist/StepTrace/esempi | Out-Null
+          Copy-Item esempi/*.steptrace dist/StepTrace/esempi -Force
+          Copy-Item "docs/Guida StepTrace.pdf" dist/StepTrace -Force
+
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path dist/StepTrace -DestinationPath "StepTrace-${{ github.ref_name }}-windows.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StepTrace-windows
+          path: StepTrace-*-windows.zip
+
+      - name: Pacchetto MSIX per il Microsoft Store
+        shell: pwsh
+        run: |
+          if (Select-String -Path store/identita.json -Pattern INSERIRE -Quiet) {
+            ./store/build_msix.ps1 -SaltaCompilazione -UsaIdentitaDiProva
+          } else {
+            ./store/build_msix.ps1 -SaltaCompilazione
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StepTrace-msix
+          path: dist/*.msix
+
+      - name: Prova di installazione e avvio del pacchetto
+        shell: pwsh
+        run: |
+          $extra = @{}
+          if (Select-String -Path store/identita.json -Pattern INSERIRE -Quiet) { $extra.UsaIdentitaDiProva = $true }
+          ./store/build_msix.ps1 -SaltaCompilazione -FirmaDiProva @extra
+          $pkg = Get-AppxPackage | Where-Object { $_.Name -like "*StepTrace*" } | Select-Object -First 1
+          if (-not $pkg) { throw "Il pacchetto non risulta installato." }
+          Write-Host "Installato: $($pkg.PackageFullName)"
+          Start-Process "shell:AppsFolder\$($pkg.PackageFamilyName)!StepTrace"
+          Start-Sleep -Seconds 20
+          $p = Get-Process StepTrace -ErrorAction SilentlyContinue
+          if (-not $p) { throw "StepTrace installato dal pacchetto non si è avviato." }
+          Write-Host "StepTrace avviato dal pacchetto MSIX (PID $($p.Id -join ', '))."
+          $p | Stop-Process -Force
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: StepTrace-*-windows.zip
+          generate_release_notes: true

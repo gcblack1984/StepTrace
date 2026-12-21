@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>attesa</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>html, body, #map { margin: 0; width: 100%; height: 100%; background: #ECEEEA; overflow: hidden; }</style>
+<script src="vendor/leaflet/leaflet.js"></script>
+</head>
+<body>
+<div id="map"></div>
+<script>
+/* Sfondo per la mappa esportata: stessi tile e stessa rete della mappa del programma.
+   Python legge document.title: "pronto:<caricati>:<errori>" quando i tile visibili sono arrivati. */
+(function () {
+  const q = new URLSearchParams(location.search);
+  const map = L.map("map", { zoomControl: false, attributionControl: false, fadeAnimation: false,
+                             zoomAnimation: false, inertia: false, zoomSnap: 0 });
+  let ok = 0, bad = 0;
+  const layer = L.tileLayer(q.get("tiles"), { maxZoom: 22, maxNativeZoom: 19, keepBuffer: 0 });
+  layer.on("tileload", () => { ok++; });
+  layer.on("tileerror", () => { bad++; });
+  layer.on("load", () => { setTimeout(() => { document.title = "pronto:" + ok + ":" + bad; }, 300); });
+  map.setView([+q.get("lat"), +q.get("lng")], +q.get("zoom"), { animate: false });
+  layer.addTo(map);
+})();
+</script>
+</body>
+</html>
