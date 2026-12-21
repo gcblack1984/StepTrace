@@ -21,16 +21,7 @@ pip install -r requirements.txt
 python StepTrace.pyw
 ```
 
-Per creare la storia di esempio (le stesse pedine ed eventi del prototipo) servono anche le dipendenze di sviluppo:
-
-```
-pip install -r requirements-dev.txt
-python tools\crea_esempio.py
-```
-
-Il file finisce in `esempi\Esempio 12 marzo.steptrace` e si apre da Modifica.
-
-C'è anche una storia di prova più completa, `esempi\Esempio 19 dicembre.steptrace` (si rigenera con `python tools\crea_esempio_19dic.py`): due pedoni e un'auto con tracciato GPS a Brindisi, dalle 08:00 alle 13:00 del 19/12/2026. I percorsi seguono strade vere, calcolati con il servizio di percorsi di OpenStreetMap e salvati in `tools\percorsi_19dic.txt`; persone, negozi e fatti sono inventati, con aggancio e sgancio, un tratto percorso insieme, otto segnaposti con foto, audio e video di prova, telecamere e cella orientate, note e annotazioni sulla mappa.
+La storia di esempio è `esempi\Esempio 19 dicembre.steptrace` e si rigenera con `pip install -r requirements-dev.txt` e `python tools\crea_esempio_19dic.py`: due pedoni e un'auto con tracciato GPS a Brindisi, dalle 08:00 alle 13:00 del 19/12/2026. I percorsi seguono strade vere, calcolati con il servizio di percorsi di OpenStreetMap e salvati in `tools\percorsi_19dic.txt`; persone, negozi e fatti sono inventati, con aggancio e sgancio, un tratto percorso insieme, otto segnaposti con foto, audio e video di prova, telecamere e cella orientate, note e annotazioni sulla mappa.
 
 ## Eseguibile
 
@@ -144,7 +135,7 @@ Se nelle impostazioni la mappa usa tile offline, il player esportato usa comunqu
 
 ## Primo avvio
 
-Al primo avvio le storie della cartella `esempi` accanto al programma vengono copiate in `Documenti\StepTrace\Esempi` e compaiono tra le storie recenti, se l'elenco è vuoto. Si lavora sempre sulle copie: la cartella del programma installato dallo Store è di sola lettura. La guida PDF accanto al programma si apre dal pulsante Guida (PDF) della dashboard.
+Al primo avvio la storia della cartella `esempi` accanto al programma viene copiata in `Documenti\StepTrace\Esempi` e compare tra le storie recenti, se l'elenco è vuoto. Si lavora sempre sulle copie: la cartella del programma installato dallo Store è di sola lettura. La guida PDF accanto al programma si apre dal pulsante Guida (PDF) della dashboard.
 
 ## Microsoft Store
 
