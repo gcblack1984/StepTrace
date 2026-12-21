@@ -139,9 +139,11 @@ Al primo avvio la storia della cartella `esempi` accanto al programma viene copi
 
 ## Microsoft Store
 
+StepTrace sullo Store: https://apps.microsoft.com/detail/9N9KHG8LVNVH (Store ID 9N9KHG8LVNVH).
+
 Tutto quello che serve per la pubblicazione è nella cartella `store`:
 
-- `identita.json`: nome del pacchetto, editore e versione. Prima di creare il pacchetto da caricare copia il nome del pacchetto da Partner Center > StepTrace > Gestione prodotto > Identità del prodotto. Editore e nome editore sono quelli dell'account.
+- `identita.json`: identità del pacchetto presa da Partner Center (CICCARESEGiovanni.StepTrace) e versione. Per una nuova versione basta aumentare il numero, lasciando 0 come ultima cifra.
 - `AppxManifest.xml`: manifesto MSIX, con l'apertura dei file `.steptrace` con il doppio clic.
 - `build_msix.ps1` (o `build_msix.bat` nella cartella principale): compila il programma, aggiunge esempi e guida e crea `dist\StepTrace_<versione>_x64.msix`. Serve il Windows SDK. Opzioni: `-FirmaDiProva` per installarlo e provarlo sul PC, `-UsaIdentitaDiProva` finché `identita.json` non è compilato, `-SaltaCompilazione` per riusare `dist\StepTrace`.
 - `Assets`: immagini del pacchetto, rigenerabili con `python tools\genera_asset_store.py`.

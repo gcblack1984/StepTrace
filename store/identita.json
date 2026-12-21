@@ -1,6 +1,6 @@
 {
-  "_istruzioni": "Copia nome_pacchetto da Partner Center > StepTrace > Gestione prodotto > Identità del prodotto (Package/Identity/Name). Editore e nome editore sono quelli del tuo account, già usati per TraceSweep. Versione: quattro numeri, l'ultimo deve restare 0.",
-  "nome_pacchetto": "INSERIRE-da-Partner-Center",
+  "_istruzioni": "Valori di Partner Center > StepTrace > Gestione prodotto > Identità del prodotto. Versione: quattro numeri, l'ultimo deve restare 0. Store ID 9N9KHG8LVNVH, Package Family Name CICCARESEGiovanni.StepTrace_qtzx88d54asej.",
+  "nome_pacchetto": "CICCARESEGiovanni.StepTrace",
   "editore": "CN=E9C25802-DEC0-43B0-BFF6-582461D661F8",
   "nome_editore": "CICCARESE Giovanni",
   "versione": "1.2.0.0"
