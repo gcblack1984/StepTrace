@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Riproduzione StepTrace</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="player.css">
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+</head>
+<body>
+<div id="app">
+  <div id="topstrip">
+    <span class="lbl">Mostra</span>
+    <div id="modes" class="seg"></div>
+    <span id="hookinfo" class="muted"></span>
+  </div>
+  <div id="main">
+    <div id="mapwrap">
+      <div id="map"></div>
+      <div id="tools">
+        <div class="btnrow">
+          <button id="addText" title="Aggiungi un testo al centro della mappa">Testo</button>
+          <button id="addIcon" title="Aggiungi un'icona">Icona</button>
+        </div>
+        <div id="picker" hidden></div>
+        <div id="props" hidden>
+          <label id="pText">Testo<input id="aText" type="text"></label>
+          <label id="pFont">Carattere<select id="aFont">
+            <option value="Segoe UI">Sans</option><option value="Georgia">Serif</option>
+            <option value="Consolas">Monospazio</option><option value="Arial Black">Grassetto pieno</option>
+            <option value="Bahnschrift Condensed">Condensato</option></select></label>
+          <div>Colore<div id="aColors"></div></div>
+          <label>Dimensione <span id="aSizeL"></span><input id="aSize" type="range" min="10" max="72"></label>
+          <label>Rotazione <span id="aRotL"></span><input id="aRot" type="range" min="-180" max="180"></label>
+          <div>Visibilità<div class="seg small"><button id="visAlways">Sempre</button><button id="visSteps">Solo negli step scelti</button></div></div>
+          <div id="stepList" hidden></div>
+          <div class="btnrow"><button id="aDel" class="danger">Elimina</button><button id="aDone" class="primary">Fatto</button></div>
+          <span class="muted">Trascina l'elemento sulla mappa per spostarlo.</span>
+        </div>
+      </div>
+      <div id="zoom">
+        <button id="follow"></button>
+        <div class="stack">
+          <button id="zin" title="Aumenta zoom">+</button>
+          <span id="zlabel"></span>
+          <button id="zout" title="Diminuisci zoom">&minus;</button>
+          <button id="zfit" title="Mostra tutta l'area della storia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+        </div>
+      </div>
+      <div id="legend"></div>
+      <svg id="askLine" visibility="hidden"><line/><circle r="22"/></svg>
+      <div id="ask" hidden role="dialog" aria-label="Segnaposto raggiunto">
+        <div id="askHead" class="ah"></div>
+        <div id="askType" class="at"></div>
+        <div id="askInfo" class="ai"></div>
+        <div id="askFiles" class="af"></div>
+        <div class="ab">
+          <button id="askOpen" class="primary" title="Apre la finestra con foto, video e audio (Invio)">Visualizza tracce</button>
+          <button id="askGo" title="Riprende l'animazione senza aprire i file (Esc)">Continua riproduzione</button>
+        </div>
+      </div>
+    </div>
+    <aside id="rail">
+      <div class="railhead"><b>Step</b><span id="stepCount" class="muted"></span></div>
+      <div id="railSteps"></div>
+      <section id="gpsBox" hidden>
+        <div class="railhead"><b id="gpsTitle">GPS</b><select id="gpsPawn"></select></div>
+        <div class="gpsrow head"><span>Ora</span><span>Lat, Lon</span><span>km/h</span></div>
+        <div id="gpsRows"></div>
+      </section>
+      <section id="notesBox" hidden>
+        <div class="railhead"><b>Note</b></div>
+        <div id="noteRows"></div>
+      </section>
+    </aside>
+  </div>
+  <footer id="timeline">
+    <button id="play" title="Riproduci o metti in pausa (barra spaziatrice)"></button>
+    <div class="clock"><span id="clock"></span><span id="date" class="muted"></span></div>
+    <div id="tgrid">
+      <span></span><input id="range" type="range" min="0" step="1">
+      <span class="tl-lbl">Eventi</span><div id="density" class="seek"></div>
+      <div id="laneNames"></div><div id="lanes" class="seek"></div>
+      <span></span><div id="ticks"></div>
+    </div>
+    <label class="speed">Velocità<select id="speed"></select></label>
+  </footer>
+</div>
+<script src="player.js"></script>
+</body>
+</html>

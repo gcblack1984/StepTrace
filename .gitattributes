@@ -1,0 +1,19 @@
+* text=auto
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.py text eol=lf
+*.pyw text eol=lf
+*.md text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.spec text eol=lf
+*.steptrace binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.mp4 binary
+*.wav binary
